@@ -1,11 +1,3 @@
-Airline tail logos at https://www.flightaware.com/images/airline_logos/180px/ASA.png
-
-Aircraft photos API at https://airport-data.com/api/doc -- uses ICAO coe
-Decode results to get bare photo at URL starting with code in JSON response like 001803551
-https://image.airport-data.com/aircraft/<code in JSON response>
-
-==============================================================================
-
 # Flight Tracker
 
 Load this flight tracker application on a Raspberry Pi to track aircraft within
@@ -23,17 +15,15 @@ Internet connectivity is required so if you're using a 3B+ you'll need a separat
 The display is a Wimaxit M1012 10.1" touchscreen; the size provides a good balance between
 compact size yet able to display comprehensive information.
 
-I'm pretty sure that this will work with newer Raspberry Pi models
-like the 4, and 5, and possibly with the Pi Zero, though I haven't
-tested any other models. Let me know if you have success with other
-models and I'll update this README.
+This should work with newer Raspberry Pi models
+like the 4, and 5. The Pi Zero and Pi 1 models probably won't work, though I haven't
+tested them. Let me know if you have success with other models and I'll update this README.
 
 ## Instructions
 
 ### OS imaging and setup
 
-1. Use the Raspberry Pi Imager to flash your SD card with Raspbian Trixie OS. You will need to download the Desktop
-   version.
+1. Use the Raspberry Pi Imager to flash your SD card with 64-bit Raspbian Trixie OS, desktop version.
   * It will be useful to include Raspberry Pi Connect functionality to make it easier to set up and configure the Pi remotely
     from your computer. You can do the set up with a keyboard and mouse plugged into the R-Pi, but it's more tedious and cumbersome.
 2. Start the Pi and connect to it via Raspberry Pi Connect (or by your chosen method).
@@ -51,6 +41,17 @@ Open a terminal window and run `sudo raspi-config`
 * Select "OK"
 
 ### Install Node
+
+1. Install nvm (Node Version Manager) by running this command in a terminal window:
+    ```bash
+    curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.42.0/install.sh | bash
+    ```
+2. If curl is not installed, run `sudo apt update && sudo apt install -y curl` first.
+3. After installing nvm enter `source ~/.bashrc` to load nvm into your current shell session.
+4. Then run `nvm --version` to confirm that nvm is installed correctly.
+5. If `nvm` is working run `nvm install --lts` to install the latest LTS version of Node.js.
+6. Run `node --version` to confirm that Node.js is installed correctly.
+7. Run `npm --version` to confirm that npm is installed correctly.
 
 ### Create an autostart script
 
@@ -84,13 +85,9 @@ Open a terminal window and run `sudo raspi-config`
 4. In the `"user"` section set the latitude and longitude of the point around which you want to find flights.
 5. Set the view radius (in km). You may need to adjust the radius depending on the amount of airplane traffic in your area. Busier airspace should have a smaller radius to avoid overloading the source API. If you find that flights are not being retrieved try reducing the radius.
 
-### Install Node libraries (npm install in backend / frontend)
-
-### Build backend and frontend
-
 ### Set up the ADSB server configuration
 
-The software can read ADSB data provided by `https://airplanes.live`, however this data is
+The software can read ADSB data provided by `https://opendata.adsb.fi`, however this data is
 rate-limited to not overload their API servers.  You can also use ADSB data if you are hosting ADSB receivers like those
 provided by FlightAware or FlightRadar24, or your own custom receiver.
 
@@ -108,6 +105,12 @@ provided by FlightAware or FlightRadar24, or your own custom receiver.
 ### Customizing other configuration options
 
 You can customize other options by staying in `config.json` and goint to the `ui` section.
+
+### Install Node libraries and build
+
+1. cd ~
+2. Run `npm run install` to install the required Node libraries in both the backend and frontend folders.
+3. Run `npm run build` to build the backend and frontend code.
 
 ### Test the full application and autostart
 
