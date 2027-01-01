@@ -1,11 +1,8 @@
 import { openDatabase } from "../db/index.js";
 import { startWorker } from "../worker.js";
 import config from "../../config.json" with { type: "json" };
-import { DatabaseSync, type SQLInputValue } from "node:sqlite";
-import { Config, Fr24 } from "../types.js";
-import { Impit } from "impit";
-import { icaoHexToNNumber } from "../utilities/icaoHexToNNumber.js";
-import { initSwimFlightsTable } from "../swim/flights.js";
+import { DatabaseSync } from "node:sqlite";
+// import { initSwimFlightsTable } from "../swim/flights.js";
 
 if (!config.swim.enabled) {
   process.exit(0);
@@ -21,7 +18,7 @@ async function checkHasSwim(
   db: DatabaseSync,
 ): Promise<void> {
   if (signal.aborted) return;
-  initSwimFlightsTable(db);
+  // initSwimFlightsTable(db);
   // swim_flights has no hex column; link queue to swim on the flight/callsign.
   db.prepare(
     `

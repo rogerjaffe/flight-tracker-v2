@@ -17,8 +17,8 @@ export const getFlightList = (db: DatabaseSync) => {
      LEFT JOIN swim_flights s
        ON q.hasSwim = 1
          AND q.flight = s.callsign
-         AND s.act_dep <= :now
-         AND :now <= s.est_arr
+         AND s.actual_departure <= :now
+         AND :now <= s.estimated_arrival
      LEFT JOIN airports origin
        ON COALESCE(f.json ->> '$.airport.origin.code.icao', s.origin) = origin.icao
      LEFT JOIN airports dest
