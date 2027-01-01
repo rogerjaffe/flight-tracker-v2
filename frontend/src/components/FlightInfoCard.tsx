@@ -1,6 +1,7 @@
 import "./FlightInfoCard.css";
 import { activeFlight } from "../store";
 import { AIRLINE_TAIL_EXT, AIRLINE_TAIL_URL } from "../constants";
+import {AutoFitText} from "./AutoFixText";
 
 function FlightInfoCard() {
   const af = activeFlight.value;
@@ -18,7 +19,9 @@ function FlightInfoCard() {
                 backgroundImage: `url(${AIRLINE_TAIL_URL}${af.flightCard.airline_icao}${AIRLINE_TAIL_EXT})`,
               }}
             />
-            <h1>{af.flightCard.airline_name}</h1>
+            <h1>
+              <AutoFitText text={af.flightCard.airline_name} maxFontSize={27} minFontSize={10} />
+            </h1>
           </section>
           <hgroup className="flight-meta">
             <p className="callsign-line">

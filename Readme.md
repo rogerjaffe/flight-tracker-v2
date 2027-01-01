@@ -53,6 +53,10 @@ Open a terminal window and run `sudo raspi-config`
 6. Run `node --version` to confirm that Node.js is installed correctly.
 7. Run `npm --version` to confirm that npm is installed correctly.
 
+### Install Chromium
+
+1. sudo apt update && sudo apt install -y chromium
+
 ### Create an autostart script
 
 1. Open a terminal window and enter `nano ~/start_dashboard.sh`.  Copy / paste this code and save the file:
@@ -76,6 +80,14 @@ Open a terminal window and run `sudo raspi-config`
 4. Open a terminal window and run `sudo nano ~/.config/labwc/autostart`.
 5. Add `/home/pi/start_dashboard.sh >> /home/pi/kiosk.log 2>&1 &` at the bottom of this file
 6. Save and exit the file
+
+### Clone the repository and build the codebase
+
+1. `cd ~`
+2. `git clone https://github.com/flight-tracker/flight-tracker-v2.git`
+3. `cd flight-tracker-v2`
+4. `npm run install` to install the required Node libraries in both the backend and frontend folders.
+5. `npm run build` to build the backend and frontend code.
 
 ### Set up the user configuration
 
