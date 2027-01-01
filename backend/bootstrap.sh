@@ -61,7 +61,3 @@ start_worker "has-swim" "src/has-swim/index.ts" "dist/backend/src/has-swim/index
 
 echo "[server] Server start"
 node dist/backend/src/server/index.js > logs/server.log
-echo "[server] Server running"
-
-# Keep the bash script alive until all background processes exit
-wait

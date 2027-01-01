@@ -21,6 +21,12 @@ tested them. Let me know if you have success with other models and I'll update t
 
 ## Instructions
 
+### Apply for SWIM credentials from the FAA
+
+The Flight Tracker project uses flight information from the FAA for the bulk of its data.  The FAA requires that you apply for credentials to access their SWIM data.  You can use the FAA SWIM data for educational purposes only. Signing up is free and takes a few days to get approved.  You will need to provide your name, email address, and a brief description of your project.
+
+Go to the FAA SWIM website at https://www.faa.gov/air_traffic/flight_info/aeronav/digital_products/swim/ and apply for credentials.  Once you have your credentials you'll need to add them to the .env file you'll create in a later step.
+
 ### OS imaging and setup
 
 1. Use the Raspberry Pi Imager to flash your SD card with 64-bit Raspbian Trixie OS, desktop version.
@@ -61,19 +67,21 @@ Open a terminal window and run `sudo raspi-config`
 
 1. Open a terminal window and enter `nano ~/start_dashboard.sh`.  Copy / paste this code and save the file:
 
-    ```bash
-    #!/bin/bash
+```bash
+#!/bin/bash
 
-    # Start the Python server in the background
-    cd ~/flight-tracker-v2/backend
-    ./bootstrap.sh
+# Start the Python server in the background
+cd /home/pi/flight-tracker-v2/backend
+./bootstrap.sh &
 
-    # Wait 10 seconds for your backend data to serialize
-    sleep 10
+# Wait 30 seconds for your backend data to serialize
+sleep 30
 
-    # Launch Chromium in Wayland kiosk mode pointing to your Preact app
-    chromium --kiosk --noerrdialogs --disable-infobars --no-first-run --disable-gpu --disable-sync --password-store=basic --incognito --ozone-platform=wayland 'http://localhost:8201' &
-    ```
+# Launch Chromium in Wayland kiosk mode pointing to your Preact app
+chromium --kiosk --noerrdialogs --disable-infobars --no-first-run --disable-gpu --disable-sync --password-store=basic --incognito --ozone-platform=wayland 'http://localhost:8201' &
+```
+
+If you are using a different username than `pi` then change the path in the script to match your username.
 
 2. Make the script executable by running `sudo chmod +x ~/start_dashboard.sh` from the terminal.
 3. Check to see if there is a folder at `~/.config/labwc`.  If there is, continue to the next step.  If not, then create this folder
@@ -81,21 +89,21 @@ Open a terminal window and run `sudo raspi-config`
 5. Add `/home/pi/start_dashboard.sh >> /home/pi/kiosk.log 2>&1 &` at the bottom of this file
 6. Save and exit the file
 
-### Clone the repository and build the codebase
-
-1. `cd ~`
-2. `git clone https://github.com/flight-tracker/flight-tracker-v2.git`
-3. `cd flight-tracker-v2`
-4. `npm run install` to install the required Node libraries in both the backend and frontend folders.
-5. `npm run build` to build the backend and frontend code.
-
 ### Set up the user configuration
 
 1. `cd ~`
-2. `cp ~/flight-tracker-v2/server/config.sample.json ~/flight-tracker-v2/server/config.json`
-3. Open `config.json`
-4. In the `"user"` section set the latitude and longitude of the point around which you want to find flights.
+2. `cp ~/flight-tracker-v2/backend/config.sample.json ~/flight-tracker-v2/backend/config.json`
+3. `nano ~/flight-tracker-v2/backend/config.json`
+4. In the `"user"` section set the latitude and longitude of the point around which you want to find flights.  An easy way to find the latitude and longitude of a location is to use Google Maps. Click an open area on the map close to the location you want and the the latitude and longitude will be displayed above `Share this location` on the popup menu.
 5. Set the view radius (in km). You may need to adjust the radius depending on the amount of airplane traffic in your area. Busier airspace should have a smaller radius to avoid overloading the source API. If you find that flights are not being retrieved try reducing the radius.
+
+### Clone the repository and build the codebase
+
+1. `cd ~`
+2. `git clone https://github.com/rogerjaffe/flight-tracker-v2.git`
+3. `cd flight-tracker-v2`
+4. `npm run install` to install the required Node libraries in both the backend and frontend folders.
+5. `npm run build` to build the backend and frontend code.
 
 ### Set up the ADSB server configuration
 
@@ -118,6 +126,18 @@ provided by FlightAware or FlightRadar24, or your own custom receiver.
 
 You can customize other options by staying in `config.json` and goint to the `ui` section.
 
+### Add an .env file
+
+1. `cd ~/flight-tracker-v2/backend`
+2. Create a file called `.env` in the root folder of the project `nano .env`
+3. Add the following lines to the file and save:
+   SWIM_PASSWORD=your_swim_password
+   SWIM_URL=swim_URL
+   SWIM_USERNAME=your_swim_username
+   SWIM_QUEUE_NAME=your_swim_queue_name
+   SWIM_VPN_NAME=your_swim_vpn_name
+4. The SWIM credentials above are for demonstration purposes only.  
+
 ### Install Node libraries and build
 
 1. cd ~
@@ -127,7 +147,7 @@ You can customize other options by staying in `config.json` and goint to the `ui
 ### Test the full application and autostart
 
 1. Navigate to the root folder `cd ~`
-2. Start the application by running `sudo start_dashboard.sh` from the terminal.
+2. Start the application by running `sudo ./start_dashboard.sh` from the terminal.
 3. If everything works correctly, you should see a Chromium window open up with no menu or task bar and no Chromium
    title bar.
 4. When the application is running you won't be able to close the app or run other applications. You can open a terminal
