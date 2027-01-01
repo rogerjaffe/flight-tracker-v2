@@ -1,0 +1,7 @@
+.is-late strong {
+  color: red !important;
+}
+
+.is-early strong {
+  color: green !important;
+}

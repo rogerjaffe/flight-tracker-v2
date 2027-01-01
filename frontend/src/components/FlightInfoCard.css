@@ -1,0 +1,105 @@
+/* Shared Card Surface */
+.card {
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.05);
+}
+
+/* 1. Flight Info + Progress Card */
+.flight-info-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 12px 10px;
+}
+
+.flight-info-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+}
+
+.airline-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.airline-badge {
+  display: inline-block;
+  width: 28px;
+  height: 28px;
+  border-radius: 3px;
+  background-color: transparent;
+  background-size: contain;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+.airline-brand h1 {
+  font-size: 1.5rem;
+  font-weight: 800;
+  letter-spacing: 0.01em;
+  color: #0f172a;
+}
+
+.flight-meta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  text-align: right;
+  gap: 2px;
+}
+
+.callsign-line {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 1rem;
+  color: #475569;
+  padding-bottom: 3px;
+}
+
+.callsign-line strong {
+  color: #0f172a;
+  font-weight: 600;
+}
+
+.divider {
+  color: #cbd5e1;
+}
+
+.aircraft-line {
+  font-size: 0.85rem;
+  color: #475569;
+}
+
+.progress-track {
+  position: relative;
+  height: 18px;
+  background: #e2e8f0;
+  border-radius: 999px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.progress-fill {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  background: #facc15;
+  transition: width 0.4s ease;
+}
+
+.progress-label {
+  position: relative;
+  z-index: 1;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #0f172a;
+}

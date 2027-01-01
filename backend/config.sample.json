@@ -1,0 +1,49 @@
+{
+  "user": {
+    "home_lat": 34.0,
+    "home_lon": -119.0,
+    "radius_nm": 80
+  },
+  "app": {
+    "port": 8201,
+    "ramdisk_mb": 256
+  },
+  "swim": {
+    "enabled": true,
+    "discover_tags": true,
+    "url": "SWIM_HOST",
+    "vpn": "VPN",
+    "username": "USERNAME",
+    "password": "PASSWORD",
+    "queue": "QUEUE_NAME",
+    "commercial_only": false
+  },
+  "clean": {
+    "poll_interval": 30,
+    "adsb_age": 60,
+    "swim_age": 86400
+  },
+  "adsb_server_config": [
+    {
+      "name": "opendata.adsb.fi",
+      "url": "https://opendata.adsb.fi/api/v3/lat/{home_lat}/lon/{home_lon}/dist/{radius_nm}",
+      "data_path": "ac",
+      "poll_interval": 5,
+      "enabled": false
+    },
+    {
+      "name": "flight-aware",
+      "url": "http://192.168.0.64:8080/data/aircraft.json",
+      "data_path": "aircraft",
+      "poll_interval": 2,
+      "enabled": true
+    },
+    {
+      "name": "pi-aware",
+      "url": "http://192.168.0.42:8080/data-978/aircraft.json",
+      "data_path": "aircraft",
+      "poll_interval": 2,
+      "enabled": false
+    }
+  ]
+}

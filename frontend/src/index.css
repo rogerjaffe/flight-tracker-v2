@@ -1,0 +1,31 @@
+:root {
+  --app-width: 1024px;
+  --app-height: 600px;
+  --bg-app: #eee;
+  --bg-card: #fff;
+  --font-size-base: 18px;
+  font-size: var(--font-size-base);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  width: var(--app-width);
+  height: var(--app-height);
+  margin: 0;
+  font-family: Arial, system-ui, "Segoe UI", Roboto, sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+
+#app {
+  width: var(--app-width);
+  height: var(--app-height);
+  box-sizing: border-box;
+  padding: 10px;
+  overflow: hidden;
+  background-color: var(--bg-app);
+}

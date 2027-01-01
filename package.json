@@ -1,0 +1,12 @@
+{
+  "name": "flight-tracker-ts",
+  "private": true,
+  "devDependencies": {
+    "typescript": "^5.x"
+  },
+  "scripts": {
+    "build:backend": "tsc -p backend/tsconfig.json",
+    "build:frontend": "tsc -p frontend/tsconfig.json",
+    "build:frontend-v2": "tsc -p frontend-v2/tsconfig.app.json"
+  }
+}
