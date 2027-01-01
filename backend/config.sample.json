@@ -8,6 +8,18 @@
     "port": 8201,
     "ramdisk_mb": 256
   },
+  "ui": {
+    "rowsPerPage": 18,
+    "fetchFlightListInterval": 5,
+    "rotateFlightListInterval": 10,
+    "fetchActiveFlightInterval": 10,
+    "defaultSettings": {
+      "altitudeUnits": "ft",
+      "speedUnits": "mph",
+      "dxUnits": "nm",
+      "airportCode": "iata"
+    }
+  },
   "swim": {
     "enabled": true,
     "discover_tags": true,
@@ -16,12 +28,25 @@
     "username": "USERNAME",
     "password": "PASSWORD",
     "queue": "QUEUE_NAME",
-    "commercial_only": false
+    "commercial_only": false,
+    "has_swim_poll_interval": 5
   },
   "clean": {
     "poll_interval": 30,
     "adsb_age": 60,
     "swim_age": 86400
+  },
+  "queue": {
+    "poll_interval": 5
+  },
+  "fr24": {
+    "enabled": true,
+    "poll_interval": 4,
+    "urlByFlight": "https://api.flightradar24.com/common/v1/flight/list.json?&fetchBy=flight&page=1&limit=50&query=${flight}&timestamp=${timestamp}",
+    "urlByReg": "https://api.flightradar24.com/common/v1/flight/list.json?&fetchBy=reg&page=1&limit=50&query=${reg}&timestamp=${timestamp}"
+  },
+  "server": {
+    "port": 8201
   },
   "adsb_server_config": [
     {
@@ -29,14 +54,14 @@
       "url": "https://opendata.adsb.fi/api/v3/lat/{home_lat}/lon/{home_lon}/dist/{radius_nm}",
       "data_path": "ac",
       "poll_interval": 5,
-      "enabled": false
+      "enabled": true
     },
     {
       "name": "flight-aware",
       "url": "http://192.168.0.64:8080/data/aircraft.json",
       "data_path": "aircraft",
       "poll_interval": 2,
-      "enabled": true
+      "enabled": false
     },
     {
       "name": "pi-aware",
