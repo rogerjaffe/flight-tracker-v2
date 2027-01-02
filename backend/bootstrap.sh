@@ -2,7 +2,7 @@
 set -euo pipefail
 
 # Ensure Node and npm/npx are available in non-interactive boot environments
-export PATH="/home/pi/.nvm/versions/node/v26.15.1/bin/node:$PATH"
+export PATH="/home/pi/.nvm/versions/node/v26.15.1/bin:$PATH"
 
 # Switch between dev (tsx) and prod (compiled dist/*.js)
 MODE="${1:-prod}"
