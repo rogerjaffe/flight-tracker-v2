@@ -45,6 +45,13 @@ Open a terminal window and run `sudo raspi-config`
 * Select "On screen keyboard"
 * Select "Always off"
 * Select "OK"
+* Select "System Options"
+* Select "Auto Login"
+* Select "Desktop Autologin"
+* Select "Yes"
+* Select "OK"
+
+You don't need to reboot the Pi at this point.
 
 ### Install Node
 
@@ -69,6 +76,7 @@ Open a terminal window and run `sudo raspi-config`
 
 ```bash
 #!/bin/bash
+echo on
 
 # Start the Python server in the background
 cd /home/pi/flight-tracker-v2/backend
@@ -154,7 +162,7 @@ You can customize other options by staying in `config.json` and goint to the `ui
    window with the Ctrl-Alt-T keyboard shortcut. You can also connect to a terminal remotely through Raspberry Pi
    Connect.
 5. You can stop the app from the terminal by doing these steps:
-  * Run the command `ps aux | grep "python"` and killing all process numbers that appear
+  * Run the command `ps aux | grep "index"` and killing all process numbers that appear
     in the list.
   * Run the command `ps aux | grep "chromium"` and kill the first process number that appears in the list.
 
