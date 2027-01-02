@@ -1,6 +1,9 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
+# Ensure Node and npm/npx are available in non-interactive boot environments
+export PATH="/home/pi/.nvm/versions/node/v26.15.1/bin/node:$PATH"
+
 # Switch between dev (tsx) and prod (compiled dist/*.js)
 MODE="${1:-prod}"
 
@@ -60,6 +63,4 @@ start_worker "has-swim" "src/has-swim/index.ts" "dist/backend/src/has-swim/index
 #start_worker "web-server"  "src/web-server.ts"  "dist/web-server.js"
 
 echo "[server] Server start"
-node dist/backend/src/server/index.js > logs/server.log
-
-wait
+node dist/backend/src/server/index.js > logs/server.log &
